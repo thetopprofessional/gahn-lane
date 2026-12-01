@@ -102,7 +102,7 @@
     }).catch(function () { root.classList.add('no-gl'); });
 
     function bind(o) { gl.bindBuffer(gl.ARRAY_BUFFER, o.b); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 16, 0); gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 16, 12); }
-    var GOLD = [0.769, 0.639, 0.42], IVORY = [0.973, 0.965, 0.945];
+    var GOLD = [0.816, 0.706, 0.514], IVORY = [0.973, 0.961, 0.937];
     var api = {
       el: cv, half: false, dirty: true,
       draw: function (t) {
