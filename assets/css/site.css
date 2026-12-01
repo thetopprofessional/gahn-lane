@@ -383,3 +383,82 @@ h3{font-size:var(--fs-h3);line-height:1.15}
   .card{min-height:0}
   .gallery{gap:12px}
 }
+
+/* ===== Fifth composition, 2026-12-01: editorial and calm. Serif text, smaller headings, no 3D, pictures of him kept whole. ===== */
+@font-face{font-family:"Libre Caslon Text";src:url("/assets/fonts/libre-caslon-text-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Libre Caslon Text";src:url("/assets/fonts/libre-caslon-text-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Libre Caslon Text";src:url("/assets/fonts/libre-caslon-text-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root{
+  --text:"Libre Caslon Text","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --fs-h1:clamp(2.5rem,1.7rem + 3.6vw,4.5rem);
+  --fs-h2:clamp(1.875rem,1.45rem + 1.9vw,3rem);
+  --fs-h3:clamp(1.25rem,1.15rem + .5vw,1.5rem);
+}
+body{font-family:var(--text);font-size:clamp(1.0625rem,1rem + .2vw,1.1875rem);line-height:1.68}
+.wrap{max-width:1180px}
+.section{padding-block:clamp(56px,7.5vw,120px)}
+.eyebrow,.nav a,.btn,.more,.facts dt,.foot-nav a,.crumbs,.t-role,.t-note,.caption,.note,.card .go,.cols3 .k,.impact .org,.impact .ctx,.nums .l,.attrib,.foot-role,.seen,.hero-meta dt,.skip{font-family:var(--sans)}
+.eyebrow{font-size:.78rem;letter-spacing:.16em}
+.lede{font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);line-height:1.6}
+.deck{font-size:clamp(1.25rem,1.05rem + .9vw,1.75rem);line-height:1.25}
+.t-role{font-size:.9375rem}
+.facts dd{font-size:1.0625rem}
+/* hero */
+.hero3-grid{min-height:min(820px,calc(100svh - 78px))}
+.hero3 h1{font-size:clamp(2.6rem,1.2rem + 4.4vw,4.75rem)}
+@supports (width:1cqw){.hero3 h1{font-size:min(5.25rem,20.5cqw)}}
+.hero3 .actions{margin-top:36px}
+.hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px clamp(16px,2vw,28px);margin-top:36px;padding-top:24px;border-top:1px solid var(--line-dark)}
+.hero-meta > div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.hero-meta dd{font-family:var(--serif);font-size:1.875rem;line-height:1;color:var(--ivory)}
+.hero-meta dt{margin-top:8px;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.45;color:var(--mist)}
+@media (min-width:1600px){.hero3-photo img{object-position:50% 5%}}
+@media (min-width:1900px){.hero3-grid{min-height:min(900px,calc(100svh - 78px))}}
+/* calmer scale */
+.impact .what{font-size:clamp(1.25rem,1.1rem + .9vw,1.875rem);line-height:1.2;max-width:30em}
+.nums .n{font-size:clamp(2.75rem,2rem + 3vw,4.5rem)}
+.cols3 h3,.edu h3{font-size:1.4375rem}
+.qa dt,.card h3{font-size:1.3125rem;line-height:1.25}
+.timeline.compact h3{font-size:1.3125rem}
+.timeline.compact .t-year{font-size:1.5rem}
+.dark .areas h3{font-size:1.4375rem}
+.dark .areas > li{grid-template-columns:72px minmax(0,5fr) minmax(0,6fr)}
+.quote p{font-family:var(--text);font-style:italic;font-size:clamp(1.625rem,1.2rem + 2vw,2.875rem);line-height:1.22;text-indent:0;max-width:20em}
+.quote.small p{font-size:clamp(1.375rem,1.2rem + .8vw,1.875rem)}
+.prose h2{font-size:clamp(1.5rem,1.3rem + .9vw,2.125rem)}
+.attrib{max-width:72ch}
+.t-desc{max-width:66ch}
+/* inner page heads without the ridge lines */
+.page-head{padding-bottom:clamp(40px,5vw,72px)}
+.ph-portrait{margin-bottom:0}
+/* pictures of him: never lose the head. Frames that must crop take it from the bottom or the sides */
+.frame img{transform:none}
+.frame.him img{object-position:50% 12%}
+.frame.him.fx-r img{object-position:78% 12%}
+.frame.him.fx-l img{object-position:22% 12%}
+.frame.wide{aspect-ratio:16/9}
+.band-pic .frame.wide{height:auto;aspect-ratio:16/9;max-height:min(84vh,860px)}
+.band-pic .frame img{object-position:50% 50%}
+.band-pic .frame.him img{object-position:50% 0}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:clamp(32px,4vw,64px)}
+.row3 + .row3{margin-top:20px}
+.prose .row3{max-width:none}
+.masonry{columns:3 280px;column-gap:24px}
+.masonry > *{break-inside:avoid;margin:0 0 24px}
+.frame.nat{aspect-ratio:auto}
+.frame.nat img{height:auto;object-fit:contain}
+@media (max-width:860px){
+  .dark .areas > li{grid-template-columns:48px minmax(0,1fr)}
+  .frame.wide{aspect-ratio:16/9}
+}
+@media (max-width:359px){:root{--pad:16px}.hero-meta dd{font-size:1.625rem}}
+/* motion: one quiet fade. No 3D, no wipes, no drift */
+@media (prefers-reduced-motion:no-preference){
+  .js .reveal,.js .rows > .reveal{transform:translate3d(0,14px,0);transition:opacity .6s ease,transform .6s ease}
+  .js .reveal.in,.js .rows > .reveal.in{transform:none}
+  .js .frame.reveal{opacity:0;clip-path:none;transform:none;transition:opacity .7s ease}
+  .js .frame.reveal.in{opacity:1;clip-path:none}
+  .hero h1 .line > span,.page-head h1 .line > span{animation:up .7s ease both}
+}
+
+.hero3 h1 .suffix{font-size:max(.2em,12px)}
