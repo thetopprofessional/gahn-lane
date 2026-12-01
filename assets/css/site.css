@@ -4,17 +4,17 @@
 @font-face{font-family:"Instrument Sans";src:url("/assets/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 :root{
   color-scheme:light;
-  --navy:#0B1426;      /* Midnight Navy. Dark ground. */
-  --blue:#152B46;      /* Deep Executive Blue. Plates and bands. */
-  --ivory:#F8F6F1;     /* Warm Ivory. Page ground. On navy 17.02, on blue 13.26 */
-  --white:#FFFFFF;     /* On navy 18.38 */
-  --graphite:#242A31;  /* Body text. On ivory 13.40, on white 14.48 */
-  --slate:#566173;     /* Secondary text. On ivory 5.80, on white 6.26. The brief's #657184 measured 4.58 on ivory, too tight, so it is darkened. */
-  --gold:#C4A36B;      /* Champagne Gold. Dark grounds only. On navy 7.70, on blue 6.00. Navy text on gold 7.70 */
-  --gold-ink:#7A5B22;  /* Gold for light grounds. On ivory 5.81, on white 6.27 */
-  --mist:#C9D1DC;      /* Secondary text on dark. On navy 11.94, on blue 9.30 */
-  --line:#D9D4C8;      /* Hairline on light. Decorative, carries no meaning. */
-  --line-dark:#2A3F5C; /* Hairline on dark. Decorative. */
+  --navy:#101C2B;      /* Midnight Navy. Dark ground. */
+  --blue:#182A40;      /* Deeper plate on navy. */
+  --ivory:#F8F5EF;     /* Warm Ivory. Page ground. On navy 15.78, on plate 13.36 */
+  --white:#FFFFFF;
+  --graphite:#1B1C1E;  /* Body text. On ivory 15.67, on white 17.05 */
+  --slate:#46535C;     /* Secondary text. On ivory 7.28, on white 7.92 */
+  --gold:#D0B483;      /* Champagne. Dark grounds only. On navy 8.62, on plate 7.30. Navy text on champagne 8.62 */
+  --gold-ink:#77591F;  /* Champagne for light grounds. On ivory 5.97, on white 6.50 */
+  --mist:#C7CED6;      /* Secondary text on dark. On navy 10.82, on plate 9.16 */
+  --line:#DDD7CB;      /* Hairline on light. Decorative. */
+  --line-dark:#2B3C52; /* Hairline on dark. Decorative. */
   --serif:"Libre Caslon Display","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --fs-hero:clamp(3.5rem,2.2rem + 6.5vw,6.875rem);
@@ -226,7 +226,7 @@ h3{font-size:var(--fs-h3);line-height:1.15}
 .has-field{padding-bottom:0}
 .has-field .field{margin-top:clamp(48px,6vw,96px)}
 .page-head{padding-bottom:0;overflow:hidden}
-.page-head .field{color:var(--gold);--bg:#0B1426;height:clamp(96px,13vw,190px);margin-top:clamp(24px,4vw,56px)}
+.page-head .field{color:var(--gold);--bg:#101C2B;height:clamp(96px,13vw,190px);margin-top:clamp(24px,4vw,56px)}
 
 .feature{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,88px);align-items:center}
 .feature .prose{margin-top:24px}
@@ -292,3 +292,37 @@ h3{font-size:var(--fs-h3);line-height:1.15}
   .js .frame.reveal.in{clip-path:inset(0 0 0 0)}
 }
 @media print{.js .reveal{opacity:1;transform:none}.field,#globe{display:none}}
+
+/* ===== Third composition, 2026-12-01: he is the first thing on the page ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero3{position:relative;overflow:hidden}
+.hero3-grid{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:min(840px,calc(100svh - 78px));padding-block:clamp(48px,6vw,96px)}
+.hero3 .hero-text{position:relative;z-index:2;container-type:inline-size;max-width:calc(45vw - max(var(--pad), (100vw - 1240px) / 2 + var(--pad)) - clamp(24px,3vw,56px))}
+.hero3-photo{position:absolute;top:0;right:0;bottom:0;width:55%;background:var(--blue)}
+.hero3-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.hero3 h1{font-size:clamp(2.75rem,1.2rem + 4.6vw,5.5rem);white-space:nowrap}
+@supports (width:1cqw){.hero3 h1{font-size:min(6.75rem,20.5cqw)}}
+.hero3 h1 .suffix{font-family:var(--sans);font-size:.2em;font-weight:600;letter-spacing:.16em;color:var(--gold);vertical-align:2.9em;margin-left:.5em}
+.hero3 .eyebrow{max-width:26em;line-height:1.6}
+.impact{border-top:1px solid var(--line)}
+.impact > li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:8px clamp(16px,4vw,64px);align-items:baseline;padding-block:clamp(20px,2.6vw,36px);border-bottom:1px solid var(--line)}
+.impact .org{font-size:.8125rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
+.impact .what{font-family:var(--serif);font-size:clamp(1.5rem,1.1rem + 1.9vw,2.75rem);line-height:1.12}
+.lead-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,72px);align-items:center}
+.lead-scene{position:relative;aspect-ratio:1}
+.lead-scene #globe{position:absolute;top:0;left:0;width:100%;height:100%;transform:none}
+.lead .areas > li{grid-template-columns:48px minmax(0,1fr)}
+.lead .areas > li > :nth-child(3){grid-column:2}
+.caption{margin-top:8px;font-size:.8125rem;color:var(--slate)}
+@media (max-width:720px){
+  .hero3-grid{min-height:0;padding-top:32px}
+  .hero3 .hero-text{max-width:none}
+  .hero3-photo{position:relative;width:100%;aspect-ratio:1/1.08}
+  .hero3 h1{white-space:normal}
+}
+@media (max-width:860px){
+  .lead-grid{grid-template-columns:minmax(0,1fr)}
+  .lead-scene{width:100%;max-width:420px;margin-inline:auto}
+  .lead-scene #globe{position:absolute;height:100%}
+}
+@media (max-width:560px){.impact > li{grid-template-columns:minmax(0,1fr)}}
