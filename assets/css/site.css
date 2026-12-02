@@ -1326,6 +1326,7 @@ body{font-family:var(--text);font-size:clamp(1.0625rem,1rem + .2vw,1.1875rem);li
 .ed-fig .caption{margin-top:10px}
 @media (max-width:860px){
   .ed-grid{grid-template-columns:minmax(0,1fr)}
+  .ed-fig{order:-1}
   .ed-fig img{aspect-ratio:3/2;object-position:50% 14%}
 }
 
@@ -1572,46 +1573,3 @@ html.is-lbx-open,html.is-lbx-open body{overflow:hidden}
   .chapters .ch-card:hover .ch-fig img{transform:none}
   .pgal .pg-btn:hover img,.pgal .pg-btn:focus-visible img{transform:none}
 }
-
-/* ==========================================================================
-   MOBILE PASS: tap targets and minimum type sizes
-   ========================================================================== */
-
-/* Links written as <p class="more"><a>…</a></p> put the styling on the
-   paragraph, so the anchor itself was only 29px tall. Give the anchor the
-   44px target and let the paragraph be a plain block. */
-p.more{display:block;min-height:0;text-decoration:none;font-weight:400}
-p.more > a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-p.more > a:hover{text-decoration-thickness:2px}
-
-/* Footer wordmark, footer navigation and inline links inside the fact sheet */
-.fv-wm{display:inline-flex;align-items:center;gap:.26em;min-height:44px}
-.fs-row dd a{display:inline-flex;align-items:center;min-height:44px}
-@media (max-width:1024px){.fv-col a{min-height:44px}}
-
-/* Minimum type sizes. Uppercase micro labels never go below 12.8px, and
-   sentence case support text never below 14px, on any handset. */
-.fs-row dt{font-size:.75rem}
-.fv-base{font-size:.75rem}
-.pn-role{font-size:.75rem}
-@media (max-width:1024px){
-  .eyebrow{font-size:.8125rem}
-  .fs-row dt,.fv-base,.fv-h,.pn-role,.mf-at,.dt-era-k,.dt-pillar-k,.ed-kind,
-  .lb-k,.ch-n,.ct-ch-k,.fq-chip-k,.tl-y,.heroV2-stats dt,.facts dt{font-size:.8125rem}
-  .caption,.note,.pic .caption,.fv-attrib,.footV2 .fv-attrib,.rc-m,.wm-tab-s,
-  .tl-r,.ch-b,.fv-role,.pn-body,.dt-era-b,.ed-inst,.mn-foot,.jy-sub,.jy-hint,
-  .ar-foot,.fw-hint,.bz-caprole,.cols3 .k,.ax-note,.fw-orgs,.pg-cap-b{font-size:.875rem}
-  .ct-ch-k,.fq-chip-k{letter-spacing:.14em}
-}
-
-/* MOBILE PASS: the hero grid kept a desktop min-height on handsets, which left
-   a tall empty band under the call to action. */
-@media (max-width:980px){
-  .heroV2-grid{min-height:0;padding-block:0}
-  .heroV2-text{padding-block:clamp(22px,6vw,36px) clamp(28px,7vw,44px)}
-}
-
-/* MOBILE PASS: magazine body paragraphs ran together with no space between them */
-.mag-col p + p{margin-top:1em}
-.mag-col .mag-kicker{margin-top:1.6em}
-.mag-col .mag-kicker:first-of-type{margin-top:0}
