@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://gahn-lane.thetopprofessional.com/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://gahn-lane.thetopprofessional.com/about/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://gahn-lane.thetopprofessional.com/career/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://gahn-lane.thetopprofessional.com/expertise/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://gahn-lane.thetopprofessional.com/double-t-holdings/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://gahn-lane.thetopprofessional.com/contact/</loc><lastmod>2026-12-01</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>https://gahn-lane.thetopprofessional.com/</loc><lastmod>2026-12-01</lastmod><image:image><image:loc>https://gahn-lane.thetopprofessional.com/assets/img/gahn-lane-01.jpg</image:loc></image:image><image:image><image:loc>https://gahn-lane.thetopprofessional.com/assets/img/scene-field.jpg</image:loc></image:image><image:image><image:loc>https://gahn-lane.thetopprofessional.com/assets/img/scene-landscape.jpg</image:loc></image:image></url>
+<url><loc>https://gahn-lane.thetopprofessional.com/about/</loc><lastmod>2026-12-01</lastmod><image:image><image:loc>https://gahn-lane.thetopprofessional.com/assets/img/gahn-lane-01-upper.jpg</image:loc></image:image></url>
+<url><loc>https://gahn-lane.thetopprofessional.com/career/</loc><lastmod>2026-12-01</lastmod><image:image><image:loc>https://gahn-lane.thetopprofessional.com/assets/img/gahn-lane-01-upper.jpg</image:loc></image:image><image:image><image:loc>https://gahn-lane.thetopprofessional.com/assets/img/scene-skyline.jpg</image:loc></image:image></url>
+<url><loc>https://gahn-lane.thetopprofessional.com/expertise/</loc><lastmod>2026-12-01</lastmod><image:image><image:loc>https://gahn-lane.thetopprofessional.com/assets/img/gahn-lane-01-close.jpg</image:loc></image:image><image:image><image:loc>https://gahn-lane.thetopprofessional.com/assets/img/scene-desk.jpg</image:loc></image:image></url>
+<url><loc>https://gahn-lane.thetopprofessional.com/double-t-holdings/</loc><lastmod>2026-12-01</lastmod><image:image><image:loc>https://gahn-lane.thetopprofessional.com/assets/img/gahn-lane-01-mid.jpg</image:loc></image:image><image:image><image:loc>https://gahn-lane.thetopprofessional.com/assets/img/scene-cotton.jpg</image:loc></image:image><image:image><image:loc>https://gahn-lane.thetopprofessional.com/assets/img/scene-gate.jpg</image:loc></image:image></url>
+<url><loc>https://gahn-lane.thetopprofessional.com/facts/</loc><lastmod>2026-12-01</lastmod><image:image><image:loc>https://gahn-lane.thetopprofessional.com/assets/img/gahn-lane-01-close.jpg</image:loc></image:image></url>
+<url><loc>https://gahn-lane.thetopprofessional.com/contact/</loc><lastmod>2026-12-01</lastmod><image:image><image:loc>https://gahn-lane.thetopprofessional.com/assets/img/gahn-lane-01-close.jpg</image:loc></image:image></url>
 </urlset>
