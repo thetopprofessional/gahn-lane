@@ -867,3 +867,204 @@ body{font-family:var(--text);font-size:clamp(1.0625rem,1rem + .2vw,1.1875rem);li
 /* the entrance was scoped to the home hero only, so page hero items stayed at opacity 0 */
 .js .phV2 .hv-in{animation:hvUp .9s cubic-bezier(.2,.7,.1,1) both}
 @media (prefers-reduced-motion:reduce){ .js .phV2 .hv-in{opacity:1;transform:none;animation:none} }
+
+/* ================================================================
+   V2 SECTION 03: executive impact bento
+   ================================================================ */
+.bento .section-head .lede{max-width:52ch}
+.bz-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:clamp(12px,1.4vw,20px);margin-top:clamp(32px,4vw,56px)}
+.bz-card{position:relative;margin:0;padding:clamp(20px,2vw,30px);
+  background:var(--blue);border:1px solid rgba(208,180,131,.18);
+  display:flex;flex-direction:column;
+  transition:border-color .35s ease,transform .45s cubic-bezier(.2,.7,.1,1)}
+@media (hover:hover){ .bz-card:hover{border-color:rgba(208,180,131,.5);transform:translateY(-3px)} }
+
+/* the portrait anchor */
+.bz-portrait{grid-column:span 4;grid-row:span 2;padding:0;overflow:hidden;background:var(--blue)}
+.bz-portrait picture{display:block;height:100%}
+.bz-portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block}
+.bz-cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(16px,1.8vw,24px);
+  background:linear-gradient(0deg,rgba(16,28,43,.94),rgba(16,28,43,.72) 56%,rgba(16,28,43,0))}
+.bz-capname{display:block;font-family:var(--serif);font-size:clamp(1.25rem,1rem + .6vw,1.625rem);
+  color:var(--ivory);line-height:1.1}
+.bz-caprole{display:block;margin-top:6px;font-size:.8125rem;letter-spacing:.06em;
+  color:var(--gold)}
+
+/* module sizes */
+.bz-wide{grid-column:span 5}
+.bz-tall{grid-column:span 3;grid-row:span 2}
+.bz-std{grid-column:span 4}
+
+.bz-icon{display:block;width:clamp(30px,2.6vw,38px);height:auto;color:var(--gold);margin-bottom:auto}
+.bz-icon svg{width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:1.4;
+  stroke-linecap:round;stroke-linejoin:round}
+.bz-org{margin:clamp(22px,2.4vw,34px) 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;
+  font-size:.75rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
+.bz-year{font-family:var(--serif);font-size:.95rem;font-weight:400;letter-spacing:.06em;
+  color:rgba(248,245,239,.6);text-transform:none}
+.bz-head{margin:10px 0 0;font-family:var(--serif);font-weight:400;
+  font-size:clamp(1.1875rem,1rem + .55vw,1.5rem);line-height:1.22;color:var(--ivory)}
+.bz-metric{display:flex;align-items:baseline;gap:10px;margin:14px 0 0}
+.bz-num{font-family:var(--serif);font-size:clamp(2rem,1.5rem + 1.3vw,3rem);line-height:1;color:var(--gold)}
+.bz-mlabel{font-size:.78125rem;letter-spacing:.11em;text-transform:uppercase;
+  color:rgba(248,245,239,.66);max-width:12ch;line-height:1.25}
+.bz-ctx{margin:12px 0 0;font-size:.9375rem;line-height:1.55;color:rgba(248,245,239,.74);max-width:46ch}
+
+@media (max-width:1100px){
+  .bz-portrait{grid-column:span 6;grid-row:span 1;aspect-ratio:4/3}
+  .bz-wide{grid-column:span 6}
+  .bz-tall{grid-column:span 6;grid-row:span 1}
+  .bz-std{grid-column:span 6}
+}
+@media (max-width:700px){
+  .bz-grid{grid-template-columns:1fr}
+  .bz-portrait,.bz-wide,.bz-tall,.bz-std{grid-column:1 / -1;grid-row:auto}
+  .bz-portrait{aspect-ratio:5/4}
+  .bz-org{margin-top:18px}
+}
+/* the tall module carries a quieter rhythm; cap the void above its text */
+.bz-tall .bz-icon{margin-bottom:clamp(28px,6vh,120px)}
+.bz-tall{justify-content:flex-end}
+
+/* ================================================================
+   V2 SECTION 04: career journey in three chapters
+   ================================================================ */
+.jy-chapters{margin-top:clamp(40px,5vw,72px);display:grid;gap:clamp(48px,7vw,104px)}
+.jy-chapter{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);
+  gap:clamp(24px,4vw,64px);align-items:start}
+.jy-flip{direction:rtl}
+.jy-flip > *{direction:ltr}
+
+.jy-photo{position:relative;margin:0;overflow:hidden;background:var(--blue);
+  border:1px solid rgba(208,180,131,.2);aspect-ratio:4/5;position:sticky;top:104px}
+.jy-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.jy-figcap{position:absolute;left:0;bottom:0;padding:10px 16px;background:rgba(16,28,43,.88);
+  border-top:1px solid rgba(208,180,131,.3);border-right:1px solid rgba(208,180,131,.3);
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+
+.jy-num{margin:0;font-family:var(--serif);font-size:clamp(2.75rem,2rem + 2.4vw,4.5rem);
+  line-height:.9;color:rgba(208,180,131,.34)}
+.jy-title{margin:10px 0 0;font-family:var(--serif);font-weight:400;
+  font-size:clamp(1.625rem,1.2rem + 1.5vw,2.5rem);line-height:1.1;color:var(--ivory)}
+.jy-sub{margin:8px 0 0;font-size:.8125rem;font-weight:600;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--gold)}
+.jy-intro{margin:clamp(14px,1.6vw,20px) 0 0;color:rgba(248,245,239,.8);max-width:54ch;
+  font-size:clamp(1rem,.95rem + .2vw,1.0625rem)}
+
+.jy-list{list-style:none;margin:clamp(24px,3vw,36px) 0 0;padding:0;position:relative}
+.jy-list::before{content:"";position:absolute;left:5px;top:18px;bottom:18px;width:1px;
+  background:linear-gradient(180deg,var(--gold),rgba(208,180,131,.18))}
+.jy-item + .jy-item{margin-top:2px}
+.jy-d{border-top:1px solid rgba(208,180,131,.16)}
+.jy-item:first-child .jy-d{border-top:0}
+.jy-sum{display:grid;grid-template-columns:11px 5.5rem minmax(0,1fr) 24px;align-items:baseline;
+  gap:clamp(10px,1.4vw,22px);padding:clamp(14px,1.6vw,20px) 0;cursor:pointer;list-style:none;
+  transition:color .25s ease}
+.jy-sum::-webkit-details-marker{display:none}
+.jy-sum:hover .jy-org{color:var(--gold)}
+.jy-sum:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.jy-dot{position:relative;align-self:center;width:11px;height:11px;border-radius:50%;
+  background:var(--navy);box-shadow:0 0 0 2px var(--gold);transition:background-color .25s ease}
+.jy-d[open] .jy-dot{background:var(--gold)}
+.jy-yr{font-family:var(--serif);font-size:clamp(1.125rem,1rem + .5vw,1.5rem);color:var(--gold);line-height:1}
+.jy-main{display:block;min-width:0}
+.jy-org{display:block;font-family:var(--serif);font-size:clamp(1.125rem,1rem + .5vw,1.4375rem);
+  line-height:1.2;color:var(--ivory);transition:color .25s ease}
+.jy-role{display:block;margin-top:4px;font-size:.875rem;color:rgba(248,245,239,.66)}
+.jy-caret{align-self:center;justify-self:end;color:rgba(208,180,131,.7);display:flex;
+  transition:transform .35s cubic-bezier(.2,.7,.1,1),color .25s ease}
+.jy-d[open] .jy-caret{transform:rotate(180deg);color:var(--gold)}
+.jy-body{padding:0 0 clamp(16px,2vw,24px) calc(11px + clamp(10px,1.4vw,22px) + 5.5rem + clamp(10px,1.4vw,22px))}
+.jy-body p{margin:0;color:rgba(248,245,239,.78);max-width:62ch;font-size:.9875rem;line-height:1.62}
+.jy-hint{margin:clamp(16px,2vw,24px) 0 0;font-size:.8125rem;letter-spacing:.06em;
+  color:rgba(248,245,239,.52)}
+.jy-more{margin-top:clamp(40px,5vw,72px)}
+
+@media (max-width:900px){
+  .jy-chapter{grid-template-columns:1fr;gap:clamp(20px,4vw,32px)}
+  .jy-flip{direction:ltr}
+  .jy-photo{position:relative;top:auto;aspect-ratio:16/10}
+  .jy-photo img{object-position:50% 18%}
+}
+@media (max-width:560px){
+  .jy-sum{grid-template-columns:11px minmax(0,1fr) 22px;row-gap:4px}
+  .jy-yr{grid-column:2}
+  .jy-main{grid-column:2}
+  .jy-caret{grid-row:1;grid-column:3}
+  .jy-body{padding-left:calc(11px + clamp(10px,1.4vw,22px))}
+  .jy-photo{aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:reduce){ .jy-caret{transition:none} }
+
+/* ================================================================
+   V2 SECTION 05: career statistics, annual report composition
+   ================================================================ */
+.annual .ar-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,28%);
+  gap:clamp(24px,4vw,64px);align-items:end}
+.ar-photo{margin:0;position:relative;overflow:hidden;background:var(--blue);
+  border:1px solid rgba(208,180,131,.22);aspect-ratio:4/5}
+.ar-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.ar-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;
+  background:linear-gradient(0deg,rgba(16,28,43,.92),rgba(16,28,43,0));
+  font-size:.78125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+
+.ar-rows{margin-top:clamp(36px,5vw,64px);border-top:1px solid rgba(208,180,131,.26)}
+.ar-row{display:grid;grid-template-columns:minmax(0,22%) minmax(0,1fr) auto;
+  align-items:baseline;gap:clamp(16px,3vw,48px);
+  padding-block:clamp(22px,3vw,38px);border-bottom:1px solid rgba(208,180,131,.18)}
+.ar-n{margin:0;font-family:var(--serif);font-weight:400;line-height:.86;color:var(--gold);
+  font-size:clamp(3.25rem,2rem + 5vw,7rem);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.ar-suf{font-size:.46em;vertical-align:.62em;margin-left:.02em}
+.ar-lab{margin:0;font-family:var(--serif);font-weight:400;
+  font-size:clamp(1.25rem,1rem + .9vw,1.875rem);line-height:1.16;color:var(--ivory)}
+.ar-ctx{margin:8px 0 0;font-size:.9375rem;color:rgba(248,245,239,.72);max-width:48ch}
+.ar-idx{margin:0;font-family:var(--sans);font-size:.75rem;letter-spacing:.2em;
+  color:rgba(208,180,131,.5)}
+.ar-foot{margin:clamp(20px,2.4vw,32px) 0 0;font-size:.8125rem;color:rgba(248,245,239,.56)}
+
+@media (max-width:900px){
+  .annual .ar-top{grid-template-columns:1fr;align-items:start}
+  .ar-photo{max-width:260px;aspect-ratio:4/5}
+  .ar-row{grid-template-columns:minmax(0,34%) minmax(0,1fr);row-gap:6px}
+  .ar-idx{display:none}
+}
+@media (max-width:560px){
+  .ar-row{grid-template-columns:1fr}
+  .ar-n{font-size:clamp(3rem,2rem + 8vw,4.5rem)}
+  .ar-photo{max-width:none}
+}
+
+/* ================================================================
+   V2 SECTION 06: about, magazine narrative
+   ================================================================ */
+.mag-head h2{font-family:var(--serif);font-weight:400;
+  font-size:clamp(2rem,1.2rem + 3vw,4rem);line-height:1.04;letter-spacing:-.015em;margin-top:12px}
+.mag-amp{color:var(--gold-ink)}
+.mag-grid{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);
+  gap:clamp(24px,4vw,64px);margin-top:clamp(32px,4vw,56px);align-items:start}
+.mag-rule span{display:block;width:1px;height:100%;min-height:200px;
+  background:linear-gradient(180deg,rgba(0,0,0,0),var(--line) 12%,var(--line) 88%,rgba(0,0,0,0))}
+.mag-kicker{margin:0;font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold-ink)}
+.mag-sub{margin:8px 0 0;font-family:var(--serif);font-weight:400;
+  font-size:clamp(1.375rem,1.1rem + 1.1vw,2rem);line-height:1.12}
+.mag-fig{margin:clamp(18px,2.4vw,28px) 0 clamp(18px,2.4vw,26px);overflow:hidden;background:var(--blue)}
+.mag-fig img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover;object-position:50% 14%}
+.mag-col p{max-width:46ch;color:var(--slate)}
+.mag-b{padding-top:clamp(0px,5vw,72px)}
+.mag-pull{margin:clamp(40px,6vw,88px) 0 0;padding:0;max-width:30ch}
+.mag-pull p{margin:0;font-family:var(--serif);font-weight:400;font-style:italic;
+  font-size:clamp(1.375rem,1rem + 1.8vw,2.375rem);line-height:1.26;color:var(--navy)}
+.mag-more{margin-top:clamp(24px,3vw,40px)}
+
+@media (max-width:900px){
+  .mag-grid{grid-template-columns:1fr;gap:clamp(28px,6vw,44px)}
+  .mag-rule{display:none}
+  .mag-b{padding-top:0;border-top:1px solid var(--line);padding-top:clamp(28px,6vw,40px)}
+  .mag-pull{max-width:none}
+}
+/* decorative numerals still need to clear the contrast floor */
+.jy-num{color:rgba(208,180,131,.62)}
+.ar-idx{color:rgba(208,180,131,.78)}
+.mag-pull{max-width:38ch}
