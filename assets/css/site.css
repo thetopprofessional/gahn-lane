@@ -1068,3 +1068,134 @@ body{font-family:var(--text);font-size:clamp(1.0625rem,1rem + .2vw,1.1875rem);li
 .jy-num{color:rgba(208,180,131,.62)}
 .ar-idx{color:rgba(208,180,131,.78)}
 .mag-pull{max-width:38ch}
+
+/* ================================================================
+   V2 SECTION 07: business building framework
+   ================================================================ */
+.framework .section-head .lede{max-width:54ch}
+.fw-stage{position:relative;margin-top:clamp(36px,5vw,64px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26%) minmax(0,1fr);
+  grid-template-areas:"left centre right";gap:clamp(20px,3vw,48px);align-items:center}
+.fw-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.fw-lines path{fill:none;stroke:var(--gold-ink);stroke-width:1.1;opacity:.42;
+  stroke-dasharray:1 0}
+.fw-centre{grid-area:centre;position:relative;z-index:2;margin:0;overflow:hidden;
+  background:var(--blue);border:1px solid rgba(119,89,31,.4);aspect-ratio:4/5;
+  box-shadow:0 30px 70px rgba(3,8,18,.22)}
+.fw-centre img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.fw-centre figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;
+  background:linear-gradient(0deg,rgba(16,28,43,.92),rgba(16,28,43,0));
+  font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+
+.fw-nodes{display:contents}
+.fw-node{position:relative;z-index:1;background:var(--ivory);
+  border:1px solid var(--line);padding:clamp(16px,1.6vw,24px);
+  transition:border-color .3s ease,box-shadow .3s ease}
+.fw-node[open],.fw-node:hover{border-color:var(--gold-ink);box-shadow:0 18px 44px rgba(3,8,18,.10)}
+.fw-n1{grid-area:left;align-self:start;margin-top:clamp(0px,2vw,24px)}
+.fw-n2{grid-area:left;align-self:end;margin-bottom:clamp(0px,2vw,24px)}
+.fw-n3{grid-area:right;align-self:center}
+.fw-sum{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;
+  cursor:pointer;list-style:none}
+.fw-sum::-webkit-details-marker{display:none}
+.fw-sum:focus-visible{outline:2px solid var(--navy);outline-offset:4px}
+.fw-ic{display:block;width:30px;color:var(--gold-ink)}
+.fw-ic svg{width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:1.4;
+  stroke-linecap:round;stroke-linejoin:round}
+.fw-title{display:block;font-family:var(--serif);font-size:clamp(1.125rem,1rem + .5vw,1.4375rem);
+  line-height:1.18;color:var(--navy)}
+.fw-orgs{display:block;margin-top:4px;font-size:.78125rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gold-ink)}
+.fw-plus{color:var(--gold-ink);display:flex;transition:transform .35s cubic-bezier(.2,.7,.1,1)}
+.fw-node[open] .fw-plus{transform:rotate(45deg)}
+.fw-body{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
+.fw-body p{margin:0;font-size:.9375rem;line-height:1.6;color:var(--slate);max-width:52ch}
+.fw-hint{margin-top:clamp(20px,2.4vw,32px);font-size:.8125rem;color:var(--slate)}
+
+/* the stacked alternative: no connecting lines, one clear column */
+@media (max-width:900px){
+  .fw-stage{grid-template-columns:1fr;grid-template-areas:"centre" "left" "right";
+    gap:clamp(16px,3vw,24px)}
+  .fw-lines{display:none}
+  .fw-centre{max-width:260px;margin-inline:auto;aspect-ratio:4/5}
+  .fw-nodes{display:grid;gap:clamp(12px,2vw,16px);grid-area:left}
+  .fw-n1,.fw-n2,.fw-n3{grid-area:auto;align-self:auto;margin:0}
+}
+
+/* ================================================================
+   V2 SECTION 08: radial competency ecosystem
+   ================================================================ */
+.radial .section-head .lede{max-width:54ch}
+.rx-stage{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);
+  gap:clamp(28px,4vw,72px);align-items:center;margin-top:clamp(32px,4vw,56px)}
+.rx-diagram{position:relative}
+.rx-svg{width:100%;height:auto;display:block;overflow:visible}
+.rx-ring{fill:none;stroke:rgba(208,180,131,.26);stroke-width:1}
+.rx-spoke{stroke:rgba(208,180,131,.3);stroke-width:1;transition:stroke .3s ease,stroke-width .3s ease}
+.rx-spoke.is-on{stroke:var(--gold);stroke-width:1.8}
+.rx-centre{fill:none;stroke:rgba(208,180,131,.5);stroke-width:1.5}
+.rx-halo{fill:var(--navy);opacity:0;transition:opacity .3s ease}
+.rx-node.is-on .rx-halo{opacity:1}
+.rx-dot{fill:var(--navy);stroke:var(--gold);stroke-width:1.6;transition:fill .3s ease,r .3s ease}
+.rx-node.is-on .rx-dot{fill:var(--gold);r:13}
+.rx-num{font-family:var(--sans);font-size:11px;font-weight:600;fill:var(--gold);
+  letter-spacing:.04em;transition:fill .3s ease}
+.rx-node.is-on .rx-num{fill:var(--navy)}
+
+/* the tab row doubles as the accessible control surface for the diagram */
+.rx-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:clamp(16px,2vw,26px)}
+.rx-tab{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;
+  background:transparent;border:1px solid rgba(208,180,131,.3);border-radius:999px;
+  color:rgba(248,245,239,.78);font-family:var(--sans);font-size:.8125rem;letter-spacing:.04em;
+  cursor:pointer;transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+.rx-tab:hover{border-color:var(--gold);color:var(--ivory)}
+.rx-tab:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rx-tab[aria-selected="true"]{background:rgba(208,180,131,.16);border-color:var(--gold);color:var(--gold)}
+.rx-tabnum{font-family:var(--serif);font-size:.95rem;line-height:1;color:var(--gold)}
+
+.rx-panels{position:relative}
+.rx-panel{animation:rxIn .45s cubic-bezier(.2,.7,.1,1) both}
+@keyframes rxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rx-pnum{margin:0;font-family:var(--serif);font-size:clamp(2.25rem,1.6rem + 2vw,3.5rem);
+  line-height:.9;color:rgba(208,180,131,.62)}
+.rx-ptitle{margin:10px 0 0;font-family:var(--serif);font-weight:400;
+  font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);line-height:1.12;color:var(--ivory);max-width:20ch}
+.rx-psub{margin:10px 0 0;color:rgba(248,245,239,.8);max-width:46ch}
+.rx-orgs{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:clamp(16px,2vw,22px) 0 0;padding:0}
+.rx-orgs li{padding:6px 12px;border:1px solid rgba(208,180,131,.34);border-radius:2px;
+  font-size:.78125rem;letter-spacing:.03em;color:var(--gold)}
+.rx-pbody{margin:clamp(14px,1.8vw,20px) 0 0;color:rgba(248,245,239,.76);max-width:54ch;
+  font-size:.9875rem;line-height:1.62}
+.rx-foot{margin-top:clamp(32px,4vw,56px)}
+
+@media (max-width:900px){
+  .rx-stage{grid-template-columns:1fr;gap:clamp(22px,4vw,32px)}
+  .rx-diagram{max-width:380px;margin-inline:auto}
+  .rx-tabs{justify-content:flex-start}
+  .rx-ptitle{max-width:none}
+}
+@media (max-width:560px){
+  .rx-diagram{max-width:300px}
+  .rx-tab{font-size:.75rem;padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){ .rx-panel{animation:none} }
+.fw-lines path{stroke-width:1.2;opacity:.5}
+.fw-stage{align-items:stretch}
+.fw-n1{align-self:start} .fw-n2{align-self:end} .fw-n3{align-self:center}
+/* give the curves room to actually connect */
+.fw-stage{grid-template-columns:minmax(0,1fr) minmax(0,22%) minmax(0,1fr);
+  gap:clamp(28px,6vw,92px)}
+.fw-lines circle{fill:var(--gold-ink);stroke:none;opacity:.6}
+@media (max-width:900px){ .fw-stage{grid-template-columns:1fr;gap:clamp(16px,3vw,24px)} }
+/* the two left nodes need their own rows, or an opened one overlaps the other */
+.fw-stage{grid-template-rows:auto auto;
+  grid-template-areas:"n1 centre n3" "n2 centre n3";
+  row-gap:clamp(14px,2vw,22px)}
+.fw-centre{grid-area:centre;align-self:center}
+.fw-n1{grid-area:n1;align-self:end;margin:0}
+.fw-n2{grid-area:n2;align-self:start;margin:0}
+.fw-n3{grid-area:n3;align-self:center}
+@media (max-width:900px){
+  .fw-stage{grid-template-rows:none;grid-template-areas:"centre" "left";}
+  .fw-n1,.fw-n2,.fw-n3{grid-area:auto}
+}
