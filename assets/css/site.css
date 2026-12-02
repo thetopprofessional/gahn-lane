@@ -462,3 +462,11 @@ body{font-family:var(--text);font-size:clamp(1.0625rem,1rem + .2vw,1.1875rem);li
 }
 
 .hero3 h1 .suffix{font-size:max(.2em,12px)}
+
+/* ===== Facts page and the picture captions, 2026-12-01 ===== */
+.factsheet{border-top:1px solid var(--line)}
+.factsheet > div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 32px;padding-block:18px;border-bottom:1px solid var(--line);align-items:baseline}
+.factsheet dt{font-family:var(--sans);font-size:.8125rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
+.factsheet dd{font-size:1.125rem;max-width:60ch}
+.masonry .caption{margin-top:8px}
+@media (max-width:560px){.factsheet > div{grid-template-columns:minmax(0,1fr)}}
