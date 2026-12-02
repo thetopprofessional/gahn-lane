@@ -470,3 +470,153 @@ body{font-family:var(--text);font-size:clamp(1.0625rem,1rem + .2vw,1.1875rem);li
 .factsheet dd{font-size:1.125rem;max-width:60ch}
 .masonry .caption{margin-top:8px}
 @media (max-width:560px){.factsheet > div{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ career: a real time axis, not a table ============ */
+.career-spine .section-head{margin-bottom:clamp(32px,4vw,56px)}
+
+/* the horizontal axis */
+.axis{margin:0 0 clamp(48px,6vw,88px)}
+.ax-track{position:relative;list-style:none;margin:0;padding:0;height:132px}
+.ax-track::before{content:"";position:absolute;left:0;right:0;top:18px;height:1px;
+  background:linear-gradient(90deg,rgba(208,180,131,.18),rgba(208,180,131,.75) 18%,var(--gold))}
+.ax-mark{position:absolute;left:var(--x);top:0;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;width:92px;text-align:center}
+.ax-dot{width:11px;height:11px;margin-top:13px;border-radius:50%;background:var(--navy);
+  box-shadow:0 0 0 2px var(--gold);transition:box-shadow .3s ease,background .3s ease}
+.ax-mark:last-child .ax-dot{background:var(--gold);box-shadow:0 0 0 3px var(--gold),0 0 22px rgba(208,180,131,.55)}
+.ax-lab{font-family:var(--serif);font-size:1.0625rem;line-height:1;color:var(--gold)}
+.ax-org{font-size:.78125rem;line-height:1.25;color:rgba(248,245,239,.74);letter-spacing:.01em}
+.ax-earlier .ax-lab{color:rgba(208,180,131,.8)}
+.ax-note{margin:14px 0 0;font-size:.875rem;color:rgba(248,245,239,.62)}
+
+/* the vertical spine */
+.spine{list-style:none;margin:0;padding:0}
+.sp-item{position:relative;display:grid;grid-template-columns:34px 7.5rem minmax(0,1fr);
+  gap:0 clamp(16px,2.5vw,40px);align-items:start;padding-bottom:var(--pb)}
+.sp-item:last-child{padding-bottom:0}
+.sp-rail{position:relative;align-self:stretch;display:flex;justify-content:center}
+.sp-rail::before{content:"";position:absolute;top:14px;bottom:calc(var(--pb) * -1);left:50%;width:1px;
+  background:linear-gradient(180deg,var(--gold),rgba(208,180,131,.22));transform:translateX(-50%)}
+.sp-item:last-child .sp-rail::before{display:none}
+.sp-dot{position:relative;z-index:1;width:11px;height:11px;margin-top:9px;border-radius:50%;
+  background:var(--navy);box-shadow:0 0 0 2px var(--gold)}
+.sp-now .sp-dot{background:var(--gold);box-shadow:0 0 0 3px var(--gold),0 0 24px rgba(208,180,131,.6)}
+.sp-gap{position:absolute;top:calc(100% - 6px);left:50%;transform:translateX(-50%) rotate(180deg);
+  writing-mode:vertical-rl;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(248,245,239,.55);white-space:nowrap;padding-top:14px}
+.career-spine .t-year{margin:0;font-family:var(--serif);font-size:clamp(2.25rem,1.4rem + 2.4vw,3.5rem);
+  line-height:.95;color:var(--gold);letter-spacing:-.01em}
+.sp-body{padding-top:4px;border-top:1px solid var(--line-dark);padding-block:10px 0}
+.sp-body h3{margin:0;font-size:clamp(1.375rem,1.1rem + .8vw,1.875rem);line-height:1.15;color:var(--ivory)}
+.career-spine .t-role{margin:8px 0 0;font-size:1rem;color:rgba(248,245,239,.76);max-width:46ch}
+.sp-now .sp-body h3{color:var(--gold)}
+
+@media (hover:hover){
+  .sp-item{transition:transform .4s cubic-bezier(.2,.7,.1,1)}
+  .sp-item:hover{transform:translateX(6px)}
+  .sp-item:hover .sp-dot{background:var(--gold)}
+}
+
+/* the axis needs room; below that it becomes a simple scale */
+@media (max-width:1000px){
+  .ax-track{height:120px}
+  .ax-mark{width:74px}
+  .ax-org{display:none}
+  .sp-item{grid-template-columns:28px 5.5rem minmax(0,1fr)}
+  .sp-gap{display:none}
+}
+@media (max-width:640px){
+  .ax-track{height:96px}
+  .ax-mark{width:58px}
+  .ax-lab{font-size:.9375rem}
+  .sp-item{grid-template-columns:24px minmax(0,1fr);row-gap:6px;padding-bottom:calc(var(--pb) * .72)}
+  .career-spine .t-year{grid-column:2;font-size:2rem}
+  .sp-body{grid-column:2}
+  .sp-rail{grid-row:1 / span 2}
+}
+@media print{.axis{display:none}.sp-item{padding-bottom:18px}}
+
+/* career axis and spine, corrections */
+.ax-track{position:relative}
+.career-spine .t-year{white-space:nowrap}
+.sp-item{grid-template-columns:34px 8.75rem minmax(0,1fr)}
+/* the gap marker reads horizontally, sitting on the rail */
+.sp-gap{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  writing-mode:horizontal-tb;padding:3px 9px;border-radius:999px;
+  background:var(--navy);border:1px solid rgba(208,180,131,.45);
+  font-size:.6875rem;letter-spacing:.09em;text-transform:uppercase;
+  color:rgba(248,245,239,.78);white-space:nowrap}
+.career-spine .t-role{font-weight:400;color:rgba(248,245,239,.76)}
+.sp-body{border-top-color:rgba(208,180,131,.22)}
+@media (max-width:1000px){
+  .sp-item{grid-template-columns:28px 7rem minmax(0,1fr)}
+  .career-spine .t-year{font-size:2.125rem}
+}
+@media (max-width:640px){
+  .sp-item{grid-template-columns:24px minmax(0,1fr)}
+  .career-spine .t-year{font-size:2rem}
+}
+
+/* career axis, rebuilt: marks placed by real year, staggered so labels never collide */
+.ax-wrap{position:relative;padding-block:4px}
+.ax-track{position:relative;list-style:none;margin:0;padding:0;height:188px}
+.ax-track::before{content:"";position:absolute;left:0;right:0;top:94px;height:1px;
+  background:linear-gradient(90deg,rgba(208,180,131,.25),var(--gold))}
+.ax-mark{position:absolute;top:0;height:188px;transform:translateX(-50%);width:0}
+.ax-mark .ax-dot{position:absolute;top:89px;left:50%;transform:translateX(-50%);
+  width:11px;height:11px;margin:0;border-radius:50%;background:var(--navy);box-shadow:0 0 0 2px var(--gold)}
+.ax-mark .ax-lab,.ax-mark .ax-org{position:absolute;left:50%;transform:translateX(-50%);
+  width:108px;text-align:center;display:block}
+.ax-up .ax-lab{top:40px} .ax-up .ax-org{top:64px}
+.ax-dn .ax-lab{top:110px} .ax-dn .ax-org{top:134px}
+.ax-mark::after{content:"";position:absolute;left:50%;width:1px;transform:translateX(-50%);
+  background:rgba(208,180,131,.4)}
+.ax-up::after{top:68px;height:26px}
+.ax-dn::after{top:100px;height:26px}
+.ax-last .ax-dot{background:var(--gold);box-shadow:0 0 0 3px var(--gold),0 0 22px rgba(208,180,131,.6)}
+.ax-last .ax-lab{color:var(--gold)}
+@media (max-width:1000px){
+  .ax-track{height:172px}
+  .ax-mark,.ax-track::before{}
+  .ax-mark .ax-lab,.ax-mark .ax-org{width:84px}
+  .ax-org{font-size:.6875rem}
+}
+@media (max-width:700px){
+  .axis{display:none}
+}
+
+/* positions live in the stylesheet, because the page CSP blocks style attributes */
+.ax-x0{left:0}      .ax-x15{left:15%}  .ax-x50{left:50%}  .ax-x60{left:60%}
+.ax-x70{left:70%}   .ax-x75{left:75%}  .ax-x80{left:80%}  .ax-x85{left:85%}
+.sp-g1{padding-bottom:44px}
+.sp-g2{padding-bottom:62px}
+.sp-g7{padding-bottom:140px}
+.sp-g0{padding-bottom:74px}
+.sp-gend{padding-bottom:0}
+.sp-rail::before{bottom:0;top:14px;height:auto}
+.sp-g7 .sp-rail::before,.sp-g2 .sp-rail::before,.sp-g1 .sp-rail::before,.sp-g0 .sp-rail::before{bottom:-100%}
+@media (max-width:640px){
+  .sp-g1{padding-bottom:32px}.sp-g2{padding-bottom:46px}
+  .sp-g7{padding-bottom:104px}.sp-g0{padding-bottom:54px}
+}
+
+/* one continuous rail down the spine, instead of per item segments */
+.spine{position:relative}
+.spine::before{content:"";position:absolute;left:17px;top:16px;bottom:16px;width:1px;
+  background:linear-gradient(180deg,var(--gold),rgba(208,180,131,.5) 55%,rgba(208,180,131,.12));
+  transform:translateX(-50%)}
+.sp-rail::before{display:none}
+.sp-dot{background:var(--navy)}
+/* axis labels never cross the line */
+.ax-up .ax-lab{top:36px} .ax-up .ax-org{top:60px;line-height:1.2}
+.ax-dn .ax-lab{top:112px} .ax-dn .ax-org{top:136px;line-height:1.2}
+.ax-up::after{top:78px;height:16px}
+.ax-dn::after{top:95px;height:16px}
+@media (max-width:640px){ .spine::before{left:12px} }
+
+/* lede and captions had no dark ground variant, because nothing used them there before */
+.dark .lede,.band .lede,.career-spine .lede{color:rgba(248,245,239,.84)}
+.dark .caption,.dark .pic .caption,.dark .note{color:rgba(248,245,239,.80)}
+/* .lede was authored for dark grounds; give it a readable colour on light ones too */
+.section.white .lede,.section:not(.dark):not(.band) .lede{color:var(--slate)}
+.dark .lede,.band .lede,.hero .lede,.page-head .lede,.career-spine .lede{color:rgba(248,245,239,.84)}
