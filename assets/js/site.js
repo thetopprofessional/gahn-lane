@@ -231,3 +231,43 @@
     if (window.innerWidth > 980 && toggle.getAttribute('aria-expanded') === 'true') close();
   });
 })();
+
+/* V2 radial competency ecosystem: tabs drive the diagram, arrows move between them */
+(function () {
+  var list = document.querySelector('.rx-tabs');
+  if (!list) return;
+  var tabs = Array.prototype.slice.call(list.querySelectorAll('.rx-tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.rx-panel'));
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('.rx-node'));
+  var spokes = Array.prototype.slice.call(document.querySelectorAll('.rx-spoke'));
+
+  function select(i, focus) {
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p, k) { p.hidden = k !== i; });
+    nodes.forEach(function (n, k) { n.classList.toggle('is-on', k === i); });
+    spokes.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(i); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') n = 0;
+      if (e.key === 'End') n = tabs.length - 1;
+      if (n === null) return;
+      e.preventDefault();
+      select(n, true);
+    });
+  });
+  nodes.forEach(function (n, i) {
+    n.style.cursor = 'pointer';
+    n.addEventListener('click', function () { select(i); });
+  });
+  select(0);
+})();
